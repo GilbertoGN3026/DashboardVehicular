@@ -103,7 +103,7 @@ npm start
 #### Abre el navegador y entra a:
 http://localhost:4000/api/vehicles
 
-# Si deseas probar solo el backend se agrega una API_KEY en los headers el apikeyvse encuentra en el backen/src/middlewares
+# Si deseas probar solo el backend se agrega una API_KEY en los headers el apikey se encuentra en el backend/src/middlewares
 
 ### x-api-key = "12345678"
 

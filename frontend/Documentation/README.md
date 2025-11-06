@@ -41,8 +41,6 @@ http://localhost:5173 → Deberías ver el Dashboard Vehicular.
 
 ## Estructura del Proyecto
 
-## Estructura del Proyecto
-
 frontend/
     public/                   # Archivos estáticos
     src/
