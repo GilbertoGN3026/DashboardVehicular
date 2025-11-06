@@ -13,13 +13,13 @@
 ## Para levantar todo el proyecto de manera local, sigue estos pasos:
 
 ## Clonar el repositorio
-git clone https://github.com/tu-usuario/dashboard-vehicular.git
+git clone https://github.com/GilbertoGN3026/DashboardVehicular.git
 
 # Frontend
 
-## Entra en la carpeta frontend:
+## Entra en la carpeta donde se guardo el proyecto frontend:
 ```bash
-cd dashboardvehicular/frontend
+cd DashboardVehicular/frontend
 ```
 ## Instala dependencias:
 
@@ -41,41 +41,35 @@ http://localhost:5173 → Deberías ver el Dashboard Vehicular.
 
 ## Estructura del Proyecto
 
+## Estructura del Proyecto
+
 frontend/
-│
-├── public/                           # Archivos estáticos (favicon, manifest, etc.)
-│
-├── src/
-│   ├── assets/                       # Imágenes, íconos, estilos globales, etc.
-│   │
-│   ├── components/                   # Componentes reutilizables
-│   │   ├── graficas/                 # Componentes para gráficas (Chart.js)
-│   │   ├── Header.jsx                # Componente reutilizable principal de navegación
-│   │   ├── MapaVehiculo.jsx          # Mapa interactivo (Leaflet)
-│   │   ├── TelemetryModal.jsx        # Modal para mostrar datos de telemetría
-│   │   └── VehicleList.jsx           # Tabla/listado de vehículos
-│   │
-│   ├── pages/                        # Vistas principales de la aplicación
-│   │   ├── Dashboard.jsx             # Vista general del sistema
-│   │   └── Vehiculos.jsx             # Vista con listado y detalles de vehículos
-│   │
-│   ├── router/                       # Enrutamiento principal con React Router
-│   │   └── AppRouter.jsx             # Definición de rutas de la aplicación
-│   │
-│   ├── services/                     # Conexión con el backend
-│   │   └── vehicleService.js         # Servicio para consumir API de vehículos
-│   │
-│   ├── styles/                       # (Opcional) Estilos personalizados
-│   │   └── custom.css
-│   │
-│   ├── App.jsx                       # Componente raíz (usa AppRouter)
-│   ├── main.jsx                      # Punto de entrada de la aplicación
-│   └── index.css                     # Estilos globales por defecto
-│
-├── package.json                      # Dependencias y scripts del proyecto
-├── vite.config.js                    # Configuración de Vite
-├── .gitignore
-└── README.md                         # Documentación del frontend
+    public/                   # Archivos estáticos
+    src/
+        assets/               # Imágenes, íconos, estilos
+        components/           # Componentes reutilizables
+            graficas/         # Gráficas
+            Header.jsx
+            MapaVehiculo.jsx
+            TelemetryModal.jsx
+            VehicleList.jsx
+        pages/
+            Dashboard.jsx
+            Vehiculos.jsx
+        router/
+            AppRouter.jsx
+        services/
+            vehicleService.js
+        styles/
+            custom.css
+        App.jsx
+        main.jsx
+        index.css
+    package.json
+    vite.config.js
+    .gitignore
+    README.md
+
 
 
 # Instrucciones para creacion del Front desde cero 

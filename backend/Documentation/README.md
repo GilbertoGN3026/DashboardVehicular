@@ -11,6 +11,9 @@ Forma parte del proyecto **Dashboard Vehicular**, que permite visualizar el esta
 
 Para levantar todo el proyecto (backend + base de datos) de manera local, sigue estos pasos:
 
+## Clonar el repositorio
+git clone https://github.com/GilbertoGN3026/DashboardVehicular.git
+
 ## Configuración de la Base de Datos
 
 El proyecto requiere **PostgreSQL** y un esquema inicial con tablas y datos de prueba.
@@ -25,10 +28,10 @@ Ejecución del Script SQL
 
 Para inicializar la base de datos y las tablas con datos de prueba, puedes usar el siguiente comando en la terminal:
 
-## Ve a la carpeta donde está el script
+## Ve a la carpeta donde está el script ya que hayas clonado el repositorio
 
 ```bash
-cd backend/Documentation/
+cd DashboardVehicular/backend/Documentation/
 ```
 ## Ejecuta el script
 
@@ -36,6 +39,13 @@ cd backend/Documentation/
 psql -U <tu_usuario> -f init.sql
 
 ```
+O
+
+```bash
+psql -U tu_usuario -f init.sql
+
+```
+
 Reemplaza <tu_usuario> con tu usuario de PostgreSQL.
 Esto creará la base de datos vehiculos_db, el esquema vehiculos, las tablas y datos de prueba.
 
@@ -70,7 +80,7 @@ DB_NAME=vehiculos_db
 DB_PORT=5432
 PORT=4000
 
-Ajusta los valores según tu configuración local de PostgreSQL y el puerto en el que quieras correr el backend.
+Ajusta los valores según tu configuración local de PostgreSQL (recomendacion DB_PORT = 5432 se queda igual asi como PORT = 4000) e indicamos la base que creamos DB_NAME=vehiculos_db
 
 ## Levantar el servidor
 
@@ -78,11 +88,26 @@ Ajusta los valores según tu configuración local de PostgreSQL y el puerto en e
 npm start
 
 ```
+# Es importante que para ejecutar npm start se tenga configurado en el package.json lo siguiente
+
+```bash
+"scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js"
+  },
+
+```
 
 ## Verificar que funciona
 
 #### Abre el navegador y entra a:
 http://localhost:4000/api/vehicles
+
+# Si deseas probar solo el backend se agrega una API_KEY en los headers el apikeyvse encuentra en el backen/src/middlewares
+
+### x-api-key = "12345678"
+
+# No obstante para verificar el funcionamiento del back y front debes encender el frontend para poder ver la informacion del dashboard
 
 
 
@@ -109,35 +134,29 @@ cd backend
 ##  Estructura del proyecto
 
 backend/
-│
-├── src/
-│   ├── config/
-│   │   └── db.js                      # Conexión y configuración de PostgreSQL
-│   │
-│   ├── models/
-│   │   ├── vehicleModel.js            # Consultas SQL relacionadas con vehículos
-│   │   └── telemetryModel.js          # Consultas SQL relacionadas con la telemetría
-│   │
-│   ├── middlewares/
-│   │   ├── authMiddleware.js          # Verifica apikey o permisos de autenticación
-│   │   └── validacionDatos.js         # Valida datos recibidos en las peticiones
-│   │
-│   ├── controllers/
-│   │   ├── vehicleController.js       # Lógica de negocio para vehículos
-│   │   └── telemetryController.js     # Lógica de negocio para datos de telemetría
-│   │
-│   ├── routes/
-│   │   ├── vehicle.routes.js           # Rutas y endpoints de vehículos
-│   │   ├── telemetry.routes.js         # Rutas y endpoints de telemetría
-│   │   └── dashboard.route.js         # Ruta para dashboard (consulta combinada)
-│   │
-│   ├── app.js                         # Configuración principal de Express (middlewares, rutas, CORS, JSON)
-│   └── server.js                      # Archivo de arranque: levanta el servidor y escucha el puerto
-│
-├── package.json                       # Dependencias y scripts de npm
-├── .env                               # Variables de entorno (no incluir en el repo público)
-└── access.log                          # Registrar todas las solicitudes HTTP realizadas al servidor.
-└── README.md                          # Documentación del backend
+    src/
+        config/
+            db.js                    # Conexión y configuración de PostgreSQL
+        models/
+            vehicleModel.js          # Consultas SQL relacionadas con vehículos
+            telemetryModel.js        # Consultas SQL relacionadas con la telemetría
+        middlewares/
+            authMiddleware.js        # Verifica apikey o permisos de autenticación
+            validacionDatos.js       # Valida datos recibidos en las peticiones
+        controllers/
+            vehicleController.js     # Lógica de negocio para vehículos
+            telemetryController.js   # Lógica de negocio para datos de telemetría
+        routes/
+            vehicle.routes.js        # Rutas y endpoints de vehículos
+            telemetry.routes.js      # Rutas y endpoints de telemetría
+            dashboard.route.js       # Ruta para dashboard (consulta combinada)
+        app.js                        # Configuración principal de Express (middlewares, rutas, CORS, JSON)
+        server.js                     # Archivo de arranque: levanta el servidor y escucha el puerto
+    package.json                       # Dependencias y scripts de npm
+    .env                               # Variables de entorno (no incluir en el repo público)
+    access.log                          # Registrar todas las solicitudes HTTP realizadas al servidor
+    README.md                           # Documentación del backend
+
 
 ---
 # Instalar dependencias

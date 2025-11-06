@@ -139,7 +139,7 @@ const TelemetryModal = ({ vehicleId, onClose }) => {
               <input type="number" placeholder="Velocidad" className="form-control" value={newData.speed} onChange={(e) => setNewData({...newData, speed: e.target.value})} />
               <input type="number" placeholder="Heading" className="form-control" value={newData.heading} onChange={(e) => setNewData({...newData, heading: e.target.value})} />
               <input type="number" placeholder="Fuel Level" className="form-control" value={newData.fuel_level} onChange={(e) => setNewData({...newData, fuel_level: e.target.value})} />
-              <input type="text" placeholder="Engine Status" className="form-control" value={newData.engine_status} onChange={(e) => setNewData({...newData, engine_status: e.target.value})} />
+              <input type="text" placeholder="Engine Status TRUE/FALSE" className="form-control" value={newData.engine_status} onChange={(e) => setNewData({...newData, engine_status: e.target.value})} />
               <button className="btn btn-success" onClick={handleAddTelemetry}>Guardar</button>
             </div>
           </div>
